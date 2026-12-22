@@ -51,9 +51,9 @@
     "package:smoke": "npm run build && node scripts/validate-package-smoke.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "better-sqlite3": "^13.2.0",
-    "zod": "^3.25.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
@@ -64,7 +64,7 @@
     "prettier": "^3.5.0",
     "tsx": "^4.19.0",
     "typescript": "^5.8.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"
