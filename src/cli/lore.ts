@@ -305,6 +305,13 @@ function withReadonlyStore<T>(
 }
 
 export async function runCli(argv: string[]): Promise<number> {
+  // SQLite's native binding can crash the process on older Node-API runtimes.
+  if (Number(process.versions.napi ?? 0) < 10) {
+    process.stderr.write(
+      `Lore requires Node-API 10 for SQLite. Upgrade Node.js ${process.version} to 22.14+ on the 22.x line or 23.6+.\n`,
+    );
+    return 1;
+  }
   const [command, ...rest] = argv;
 
   switch (command) {

@@ -44,7 +44,7 @@ small stdout/stderr logs under
 For a source checkout, build the repo before wiring the hook:
 
 ```bash
-npm install
+npm ci --ignore-scripts
 npm run build
 ```
 

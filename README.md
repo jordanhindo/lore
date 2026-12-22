@@ -26,6 +26,12 @@ https://github.com/user-attachments/assets/b5c0f077-47da-4502-bf78-2ce08abf034f
 
 *Inspired by [RLM](https://arxiv.org/abs/2512.24601)*
 
+## v0.2.1 release
+
+This patch updates dependencies to address npm audit findings and ships
+SQLite binaries for Node 26 and Windows ARM64. SQLite requires Node-API 10
+(Node 22.14+ on the 22.x line or Node 23.6+).
+
 ## v0.2.0 release
 
 This release turns Lore from a search box over old transcripts into a small
@@ -117,7 +123,8 @@ server required. One command installs the whole thing.
 npm install -g @jordanhindo/lore@latest   # puts the `lore` command on your PATH
 ```
 
-Requires Node 22+. That's the whole install. `lore setup` takes it from here. If
+SQLite requires Node-API 10. Use Node 22.14+ on the 22.x line or Node 23.6+.
+That's the whole install. `lore setup` takes it from here. If
 `npm install` chokes on `better-sqlite3`, or `lore` isn't found afterward, the
 [Troubleshooting](AGENT-ONBOARD.md#troubleshooting-when-step-1-or-2-fails)
 section has you covered, Windows included.
@@ -144,7 +151,7 @@ source tree):
 
 ```bash
 git clone https://github.com/jordanhindo/lore && cd lore
-npm install
+npm ci --ignore-scripts
 npm run build
 npm link        # optional: puts `lore` on your PATH
 ```

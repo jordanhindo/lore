@@ -76,12 +76,13 @@ requires the source tree):
 
 ```bash
 git clone https://github.com/jordanhindo/lore && cd lore
-npm install
+npm ci --ignore-scripts
 npm run build
 npm link          # optional: puts `lore` on PATH
 ```
 
-Requires Node 22+. Verify either way: `lore help` prints usage.
+SQLite requires Node-API 10. Use Node 22.14+ on the 22.x line or Node 23.6+.
+Verify either way: `lore help` prints usage.
 
 ## Step 2 — Look at the format
 

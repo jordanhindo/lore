@@ -39,12 +39,13 @@ need to write a new adapter, which requires the source tree):
 
 ```bash
 cd <path-to-lore>      # the repo you were pointed at
-npm install
+npm ci --ignore-scripts
 npm run build
 npm link                 # puts `lore` on PATH; if you can't link, call dist/cli/lore.js
 ```
 
-Requires Node 22+. Confirm: `lore help` prints usage. If it doesn't, stop and
+SQLite requires Node-API 10. Use Node 22.14+ on the 22.x line or Node 23.6+.
+Confirm: `lore help` prints usage. If it doesn't, stop and
 fix this before continuing. Nothing downstream works without it.
 
 
@@ -227,20 +228,16 @@ the ones that actually happen. Work them top to bottom.
 
 ### `npm install` fails building `better-sqlite3`
 
-lore stores everything in SQLite via `better-sqlite3`, a **native module**. npm
-tries to download a prebuilt binary for your OS/arch/Node combo; if none matches,
-it compiles from source, which needs a C/C++ toolchain. A wall of `node-gyp` /
-`gyp ERR!` output is this case.
+Lore uses a bundled SQLite binary on supported platforms, including Windows
+ARM64. Check `node -p "process.versions.napi"` in the same shell. If the result
+is below 10, upgrade Node.js to 22.14+ on the 22.x line or 23.6+.
 
-- **Node version first.** `node -v` must be **22+**. A mismatched/old Node is the
-  most common reason no prebuilt binary is found. Fix Node before anything else.
-- **macOS:** `xcode-select --install` (installs the Command Line Tools).
-- **Windows:** install **Visual Studio Build Tools** with the "Desktop
-  development with C++" workload, plus Python 3. The standalone
-  `npm install --global windows-build-tools` package is deprecated. Use the
-  Visual Studio Installer. Then re-run `npm install`.
-- **Linux:** `sudo apt install build-essential python3` (or the distro
-  equivalent), then re-run.
+Some versions of npm still invoke `node-gyp` in a source checkout. If you see
+a Python or compiler error, run `npm ci --ignore-scripts` from the repository
+root, then `npm run build`. This uses the bundled binary and skips dependency
+install scripts for this command only. For the published CLI, use
+`npm install -g --ignore-scripts @jordanhindo/lore@latest`.
+Run `lore help` and `lore status --json` to verify the installation.
 
 ### `lore: command not found` after `npm link`
 
