@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { existsSync } from "node:fs";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -205,6 +206,32 @@ afterEach(async () => {
   if (prevDb === undefined) delete process.env.LORE_DB;
   else process.env.LORE_DB = prevDb;
   await rm(dir, { recursive: true, force: true });
+});
+
+describe("CLI Node-API compatibility", () => {
+  async function indexWithRuntime(node: string, napi: string) {
+    const versions = process.versions;
+    Object.defineProperty(process, "versions", { value: { ...versions, node, napi } });
+    try {
+      return await runCaptured(["index", dir]);
+    } finally {
+      Object.defineProperty(process, "versions", { value: versions });
+    }
+  }
+
+  it.each(["22.13.1", "23.5.0"])("rejects Node %s before creating the store", async (node) => {
+    const result = await indexWithRuntime(node, "9");
+    expect(result.code).not.toBe(0);
+    expect(result.stderr).toMatch(/node/i);
+    expect(result.stderr).toMatch(/upgrade|22\.14|23\.6/i);
+    expect(existsSync(dbPath)).toBe(false);
+  });
+
+  it("allows Node-API 10 to create the store", async () => {
+    const result = await indexWithRuntime("22.14.0", "10");
+    expect(result.code).toBe(0);
+    expect(existsSync(dbPath)).toBe(true);
+  });
 });
 
 describe("lore CLI", () => {
